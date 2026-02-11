@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Web App 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffdde1;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      transition: background 1s;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 3em;
+      transition: transform 0.5s, color 0.5s, text-shadow 0.5s;
+    }
+
+    .glow {
+      animation: glowEffect 1s infinite alternate;
+    }
+
+    @keyframes glowEffect {
+      0% { text-shadow: 0 0 5px #ff69b4, 0 0 10px #ff69b4; }
+      50% { text-shadow: 0 0 15px #ff69b4, 0 0 25px #ff1493; }
+      100% { text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff1493, 0 0 40px #ff69b4; }
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      transform: rotate(-45deg);
+      animation: floatUp 2s ease-in forwards;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: rotate(-45deg) scale(1); opacity: 1; }
+      100% { transform: translateY(-300px) rotate(-45deg) scale(1.5); opacity: 0; }
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+  </style>
+</head>
+<body>
+  <h1 id="mainHeading">Happy Valentine’s Day! 💖</h1>
+  <button id="valentineButton" onclick="askValentine()">Can you be my Valentine? 💌</button>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = Math.random() * window.innerHeight + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    function askValentine() {
+      const answer = prompt("Hi Baby! Will you be my Valentine? 💖 (yes/no)");
+      const button = document.getElementById('valentineButton');
+      const heading = document.getElementById('mainHeading');
+
+      if (answer && answer.toLowerCase() === "yes") {
+        button.style.display = 'none';
+        heading.textContent = "Yay! love uu baby! 💕";
+        heading.style.color = "#ff69b4";
+        heading.classList.add("glow");
+
+        // Burst hearts
+        for (let i = 0; i < 30; i++) setTimeout(createHeart, i * 100);
+
+      } else {
+        alert("Ohh, maybe next time! 😢 Sending you love anyway! 💖");
+        createHeart();
+      }
+    }
+
+    // Background floating hearts
+    setInterval(createHeart, 1500);
+  </script>
+</body>
+</html>
